@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+title: "tdx-quant: 通达信量化数据客户端（Python / Rust）"
+message: "如果在研究中使用本软件，请同时引用本分支与上游 eltdx 项目；上游版权与署名见 LICENSE。"
+type: software
+version: "3.4.1"
+license: "LicenseRef-ELTDX-NonCommercial"
+repository-code: "https://github.com/YXYJZTY/tdx-quant"
+url: "https://YXYJZTY.github.io/tdx-quant/"
+abstract: "通达信 7709 行情与 7615 F10 资料 Python / Rust 客户端，共用 Rust 核心。本项目基于 eltdx 二次开发。"
+authors:
+  - name: "YXYJZTY"
+  - name: "ELTDX contributors"
+preferred-citation:
+  type: software
+  title: "eltdx"
+  abstract: "通达信 7709 行情与 7615 F10 资料 Python / Rust 客户端（上游原始项目）。"
+  authors:
+    - name: "ELTDX contributors"
+  repository-code: "https://github.com/electkismet/eltdx"
+  year: 2026
+  license: "LicenseRef-ELTDX-NonCommercial"
+references:
+  - type: software
+    title: "eltdx"
+    authors:
+      - name: "ELTDX contributors"
+    repository-code: "https://github.com/electkismet/eltdx"
+    year: 2026
+    notes: "本项目所基于的上游项目，版权归 ELTDX contributors 所有。"

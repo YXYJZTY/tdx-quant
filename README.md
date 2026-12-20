@@ -1,25 +1,26 @@
-<h1 align="center">eltdx</h1>
+<h1 align="center">tdx-quant</h1>
 
 <p align="center">
   <strong>通达信量化数据客户端，提供 Python 和 Rust API，共用 Rust 核心</strong>
 </p>
 
 <p align="center">
-  <a href="https://electkismet.github.io/eltdx/"><strong>接口一览</strong></a>
+  <a href="https://YXYJZTY.github.io/tdx-quant/"><strong>接口一览</strong></a>
   ·
-  <a href="https://pypi.org/project/eltdx/">PyPI</a>
+  <a href="https://github.com/YXYJZTY/tdx-quant">GitHub</a>
 </p>
 
+> **来源说明**：本项目基于 [eltdx](https://github.com/electkismet/eltdx)（Copyright © 2026 ELTDX contributors）二次开发，遵循其[非商业学习与数据研究许可证](./LICENSE)。保留上游版权与署名，仅调整品牌呈现与发布渠道。
+
 <p align="center">
-  <a href="https://github.com/electkismet/eltdx/actions/workflows/ci.yml"><img alt="构建状态" src="https://img.shields.io/github/actions/workflow/status/electkismet/eltdx/ci.yml?branch=main&amp;label=%E6%A3%80%E6%9F%A5"></a>
-  <a href="https://pypi.org/project/eltdx/"><img alt="PyPI eltdx" src="https://img.shields.io/pypi/v/eltdx?label=PyPI&amp;color=0969da"></a>
-  <a href="https://electkismet.github.io/eltdx/"><img alt="文档站" src="https://img.shields.io/github/actions/workflow/status/electkismet/eltdx/pages.yml?branch=main&amp;label=%E6%96%87%E6%A1%A3"></a>
+  <a href="https://github.com/YXYJZTY/tdx-quant/actions/workflows/ci.yml"><img alt="构建状态" src="https://img.shields.io/github/actions/workflow/status/YXYJZTY/tdx-quant/ci.yml?branch=main&amp;label=%E6%A3%80%E6%9F%A5"></a>
+  <a href="https://github.com/YXYJZTY/tdx-quant"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-YXYJZTY%2Ftdx--quant-0969da"></a>
   <img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&amp;logoColor=white">
   <a href="./LICENSE"><img alt="Non-Commercial Learning and Data Research License" src="https://img.shields.io/badge/许可-非商业学习与数据研究-6f42c1"></a>
 </p>
 
-<a href="https://electkismet.github.io/eltdx/">
-  <img alt="eltdx 接口目录预览" src=".github/assets/eltdx-readme-banner-v3.3.5.png">
+<a href="https://YXYJZTY.github.io/tdx-quant/">
+  <img alt="tdx-quant 接口目录预览" src=".github/assets/eltdx-readme-banner-v3.3.5.png">
 </a>
 
 <p align="center">
@@ -84,7 +85,7 @@ eltdx 默认按“想拿什么数据”组织入口。普通调用优先使用�
 | MCP 工具服务 | 将常用行情、F10、竞价和文档能力提供给 MCP 客户端 | [`eltdx-mcp`](docs/MCP.md#安装和启动) | `MCP` |
 | 跨语言网关 | 通过 HTTP JSON、WebSocket RPC 和实时订阅供其他语言调用 | [`eltdx-http`](docs/HTTP_GATEWAY.md) | `FastAPI` |
 
-完整接口目录见 [GitHub Pages](https://electkismet.github.io/eltdx/)。调用方法和返回字段看 [METHOD_REFERENCE.md](docs/METHOD_REFERENCE.md)，常用问题入口看 [docs/helpers/README.md](docs/helpers/README.md)，完整 API 看 [API_REFERENCE.md](docs/API_REFERENCE.md)，字段总表看 [FIELD_REFERENCE.md](docs/FIELD_REFERENCE.md)，F10 资料看 [F10_7615.md](docs/F10_7615.md)，MCP 工具看 [MCP.md](docs/MCP.md)。
+完整接口目录见 [GitHub Pages](https://YXYJZTY.github.io/tdx-quant/)。调用方法和返回字段看 [METHOD_REFERENCE.md](docs/METHOD_REFERENCE.md)，常用问题入口看 [docs/helpers/README.md](docs/helpers/README.md)，完整 API 看 [API_REFERENCE.md](docs/API_REFERENCE.md)，字段总表看 [FIELD_REFERENCE.md](docs/FIELD_REFERENCE.md)，F10 资料看 [F10_7615.md](docs/F10_7615.md)，MCP 工具看 [MCP.md](docs/MCP.md)。
 
 ## 安装
 
@@ -441,7 +442,7 @@ python scripts/smoke/export_auction_925_daily.py --code sz000001 --start 2026-04
 
 | 想查什么 | 文档入口 |
 | --- | --- |
-| 搜索全部功能和调用 | [接口目录](https://electkismet.github.io/eltdx/) |
+| 搜索全部功能和调用 | [接口目录](https://YXYJZTY.github.io/tdx-quant/) |
 | 常用场景和可复制示例 | [Helpers](docs/helpers/README.md) · [示例](docs/EXAMPLES.md) |
 | 方法参数、返回字段和完整 API | [方法手册](docs/METHOD_REFERENCE.md) · [字段手册](docs/FIELD_REFERENCE.md) · [API 参考](docs/API_REFERENCE.md) |
 | 底层协议和 F10 Entry | [7709 命令](docs/COMMANDS_7709.md) · [7615 F10](docs/F10_7615.md) |
