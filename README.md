@@ -110,6 +110,36 @@ eltdx-http
 
 默认 `pip install eltdx` 不会安装 FastAPI 或 Uvicorn，也不会启动额外服务。网关用法见 [跨语言 HTTP / WebSocket 网关](docs/HTTP_GATEWAY.md)。
 
+### 把项目当数据源提供给别人（带访问开关）
+
+仓库根目录提供了一个**带访问令牌鉴权的网关** `datasource_server.py`：它包装原生 HTTP 网关，加了逐请求校验。别人拿到的是一个 HTTP 端点，**你随时能单独掐断某个人或一键全局关停，改配置立即生效，不用重启服务**。
+
+启动（Windows 双击 `start_datasource.bat`，或命令行）：
+
+```bash
+set PYTHONPATH=src
+python datasource_server.py --host 0.0.0.0 --port 8000 --tdx-host 行情服务器IP:端口
+```
+
+给别人发访问令牌：
+
+```bash
+python accessctl.py new alice      # 生成 token，把它发给对方
+python accessctl.py list           # 看谁在用、启用状态
+python accessctl.py disable alice  # 掐掉 alice（下一次请求就被拒）
+python accessctl.py enable alice   # 恢复 alice
+python accessctl.py revoke alice   # 永久删除 alice
+python accessctl.py rotate alice   # 换 token（怀疑泄露时用）
+python accessctl.py off            # 一键全局关停（所有人立刻断，含探活）
+python accessctl.py on             # 恢复全局开放
+```
+
+对方调用时在请求头带 `X-API-Key: <token>`（或 `Authorization: Bearer <token>`），WebSocket 用 `?token=<token>`。端点与原生网关一致（`GET /health`、`GET /methods`、`POST /rpc`、`WS /ws`），详见 [HTTP 网关文档](docs/HTTP_GATEWAY.md)。
+
+令牌存在仓库根目录的 `access_keys.json`（已加入 `.gitignore`，不会上传）。校验是**每次请求读文件**，所以 `accessctl.py` 改完即刻生效：disable / off 之后对方下一次请求就会被拒，enable / on 之后立即恢复。
+
+> 注意：许可证为[非商业学习与数据研究](./LICENSE)，提供数据源时须确保用途合规；不要用于付费数据服务、生产或自动化交易。
+
 源码目录安装：
 
 ```bash
